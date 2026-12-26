@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NightClockTV</title>
+<meta name="description" content="NightClockTV — night clock for Android TV, tablets and smartphones: big DSEG7 digits, real-time weather, themes, alarms and burn-in protection.">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #0f0b04; color: #d9c9a8;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.6;
+  }
+  #bar {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; gap: .5rem; justify-content: flex-end; align-items: center;
+    padding: .5rem 1rem; background: #1a1408ee; border-bottom: 1px solid #3a2e14;
+    backdrop-filter: blur(4px);
+  }
+  #bar button {
+    background: #2a2110; color: #d9c9a8; border: 1px solid #4a3c1c;
+    border-radius: 6px; padding: .3rem .8rem; font: inherit; cursor: pointer;
+  }
+  #bar button.active { background: #4a3c1c; color: #f5e7c6; }
+  main { max-width: 960px; margin: 0 auto; padding: 1rem 1.25rem 3rem; }
+  main h1 { color: #f0b458; }
+  main h2 { color: #e8a53f; border-bottom: 1px solid #3a2e14; padding-bottom: .2rem; }
+  main a { color: #f0b458; }
+  main img { max-width: 100%; }
+  main table { border-collapse: collapse; width: 100%; }
+  main td { padding: .6rem; vertical-align: top; }
+  main sub { color: #a89468; }
+  main code { background: #2a2110; padding: .1rem .3rem; border-radius: 4px; }
+  #loading { text-align: center; padding: 3rem; color: #a89468; }
+</style>
+</head>
+<body>
+<div id="bar">
+  <button id="btn-en" class="active">English</button>
+  <button id="btn-pt">Português (Brasil)</button>
+</div>
+<main id="content"><div id="loading">Loading…</div></main>
+<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+<script>
+  var current = null;
+  function load(lang) {
+    if (current === lang) return;
+    current = lang;
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    document.getElementById('btn-pt').classList.toggle('active', lang === 'pt');
+    var url = lang === 'pt' ? 'README.pt-BR.md' : 'README.md';
+    fetch(url).then(function (r) { return r.text(); }).then(function (md) {
+      document.getElementById('content').innerHTML = marked.parse(md);
+      document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+    }).catch(function () {
+      document.getElementById('content').textContent = 'Could not load ' + url;
+    });
+  }
+  document.getElementById('btn-en').addEventListener('click', function () { load('en'); });
+  document.getElementById('btn-pt').addEventListener('click', function () { load('pt'); });
+  load('en');
+</script>
+</body>
+</html>
