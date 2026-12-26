@@ -6,7 +6,12 @@
 
 <p align="center">
   Night clock for <b>Android TV, tablets and smartphones</b> — big DSEG7 digits, real-time weather
-  (Open-Meteo, no API key), themes, alarms and burn-in protection.
+  (Open-Meteo, no API key), themes, alarms and burn-in protection.<br>
+  Pure Java, no Gradle, no frameworks.
+</p>
+
+<p align="center">
+  <a href="README.pt-BR.md">Português (Brasil)</a>
 </p>
 
 ---
@@ -55,17 +60,21 @@ Captured on the Android TV emulator (1280×720), English UI.
 
 **Languages**: English (default), Portuguese, French, Italian, Spanish and Chinese (Simplified), with runtime switching.
 
-**Premium** (one-time purchase via Google Play Billing)
+**Premium** (one-time purchase via Google Play Billing — `nightclocktv_premium`)
 - Free: clock, calendar, weather and city search
 - Premium: custom themes and colors, fonts, OLED themes, alarm and holiday skip
 - Without the Play Store the app degrades gracefully: the purchase section stays hidden and gating remains active
 
 ## Installation
 
-Sideload the signed APK with `adb install -r NightClockTV.apk` (on Fire TV, enable *Apps from unknown sources*). A Google Play Store listing is in preparation.
+Sideload the signed APK with `adb install -r NightClockTV.apk` (on Fire TV, enable *Apps from unknown sources* and use adb over the network). A Google Play Store listing is in preparation.
+
+## Current version
+
+`v1.2.8` — Google Play Billing integrated; gentle wake with continuous volume ramp.
 
 ## Credits
 
 - [Open-Meteo](https://open-meteo.com) — weather and geocoding, no API key
 - [DSEG7](https://font.dashers.org) — digits font (SIL OFL)
-- [Google Play Billing Library](https://developer.android.com/google/play/billing) — in-app purchases
+- [Google Play Billing Library 9.2.1](https://developer.android.com/google/play/billing) — in-app purchases

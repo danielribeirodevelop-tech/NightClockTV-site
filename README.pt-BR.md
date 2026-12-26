@@ -6,7 +6,12 @@
 
 <p align="center">
   Relógio noturno para <b>Android TV, tablets e celulares</b> — dígitos DSEG7 grandes, clima em tempo real
-  (Open-Meteo, sem chave de API), temas, alarme e proteção anti-burn-in.
+  (Open-Meteo, sem chave de API), temas, alarme e proteção anti-burn-in.<br>
+  Java puro, sem Gradle e sem frameworks.
+</p>
+
+<p align="center">
+  <a href="README.md">English</a>
 </p>
 
 ---
@@ -55,17 +60,21 @@ Capturados no emulador Android TV (1280×720), interface em inglês.
 
 **Idiomas**: inglês (padrão), português, francês, italiano, espanhol e chinês (simplificado), com troca em runtime.
 
-**Premium** (compra única via Google Play Billing)
+**Premium** (compra única via Google Play Billing — `nightclocktv_premium`)
 - Gratuito: relógio, calendário, clima e busca de cidade
 - Premium: temas e cores personalizados, fontes, temas OLED, alarme e pular feriados
 - Sem a Play Store o app degrada graciosamente: a seção de compra fica oculta e o gating permanece ativo
 
 ## Instalação
 
-Sideload do APK assinado com `adb install -r NightClockTV.apk` (no Fire TV, habilite *Apps de origem desconhecida*). Uma listagem na Google Play Store está em preparação.
+Sideload do APK assinado com `adb install -r NightClockTV.apk` (no Fire TV, habilite *Apps de origem desconhecida* e use adb via rede). Uma listagem na Google Play Store está em preparação.
+
+## Versão atual
+
+`v1.2.8` — Google Play Billing integrado; despertar suave com ramp de volume contínuo.
 
 ## Créditos
 
 - [Open-Meteo](https://open-meteo.com) — clima e geocoding, sem chave de API
 - [DSEG7](https://font.dashers.org) — fonte dos dígitos (SIL OFL)
-- [Google Play Billing Library](https://developer.android.com/google/play/billing) — compras no app
+- [Google Play Billing Library 9.2.1](https://developer.android.com/google/play/billing) — compras no app
